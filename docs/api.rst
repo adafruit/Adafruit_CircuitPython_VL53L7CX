@@ -7,5 +7,5 @@
 API Reference
 #############
 
-.. automodule:: adafruit_vl53l7cx
+.. automodule:: adafruit_vl53l7cx.vl53l7cx
     :members:
