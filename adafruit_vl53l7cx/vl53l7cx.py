@@ -15,7 +15,7 @@ Implementation Notes
 
 **Hardware:**
 
-* `Link Text <url>`_"
+* `Adafruit VL53L7CX Time-of-Flight Sensor <https://www.adafruit.com/product/6574>`_"
 
 **Software and Dependencies:**
 
