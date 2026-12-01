@@ -94,7 +94,26 @@ Usage Example
 
 .. code-block:: python
 
-    import adafruit_vl53l7cx
+    import time
+    import board
+    from adafruit_vl53l7cx import vl53l7cx
+
+    i2c = board.I2C()
+    sensor = vl53l7cx.VL53L7CX(i2c)
+
+    sensor.resolution = vl53l7cx.RESOLUTION_8X8
+    sensor.ranging_frequency = 10
+    sensor.start_ranging()
+    width = 8 if sensor.resolution == vl53l7cx.RESOLUTION_8X8 else 4
+
+    while True:
+        if sensor.data_ready:
+            data = sensor.ranging_data
+            for row in range(width):
+                zones = data.distance[row * width : (row + 1) * width]
+                print(" ".join(f"{mm:5d}" for mm in zones))
+            print()
+        time.sleep(0.1)
 
 Documentation
 =============
